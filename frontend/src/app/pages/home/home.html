@@ -1,0 +1,125 @@
+<main class="home-shell">
+  <header class="topbar">
+    <a class="brand" routerLink="/" aria-label="Cyber Escape, accueil">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">CYBER<span>ESCAPE</span></span>
+    </a>
+    <nav class="top-nav" aria-label="Navigation principale">
+      <a href="#briefing">BRIEFING</a>
+      <a href="#systems">SYSTEMES</a>
+    </nav>
+    <div class="incident-pill"><span class="pulse-dot"></span> INCIDENT ACTIF <b>NX-07</b></div>
+  </header>
+
+  <section class="hero" id="briefing">
+    <div class="hero-copy">
+      <p class="eyebrow"><span class="eyebrow-line"></span> NEXUS SECURITY OPERATIONS <span>// 02:14 UTC</span></p>
+      <h1>OPERATION<br><span>BLACKOUT</span></h1>
+      <p class="hero-lede">
+        Trois systemes critiques sont tombes. Enquetez sur l'intrusion, remontez les indices et restaurez
+        l'infrastructure NEXUS avant le prochain cycle.
+      </p>
+      <div class="hero-actions">
+        <a class="button button-primary" routerLink="/game">
+          START MISSION <span aria-hidden="true">&rarr;</span>
+        </a>
+        <a class="text-link" href="#systems">EXPLORER LES SYSTEMES <span aria-hidden="true">&darr;</span></a>
+      </div>
+      <div class="hero-facts" aria-label="Informations sur la mission">
+        <div><span class="fact-value">03</span><span class="fact-label">SYSTEMES COMPROMIS</span></div>
+        <div><span class="fact-value">01</span><span class="fact-label">ANALYSTE REQUIS</span></div>
+        <div><span class="fact-value">0</span><span class="fact-label">COMPTE NECESSAIRE</span></div>
+      </div>
+    </div>
+
+    <div class="hero-console" aria-label="Terminal d'incident NEXUS">
+      <div class="console-top">
+        <div class="window-lights" aria-hidden="true"><i></i><i></i><i></i></div>
+        <span>NEXUS // INCIDENT RESPONSE</span>
+        <span class="console-secure">LIVE</span>
+      </div>
+      <div class="console-body">
+        <div class="console-label">SYSTEM STATUS <span>CRITICAL</span></div>
+        <div class="signal-visual" aria-hidden="true">
+          <div class="signal-ring signal-ring-outer"></div>
+          <div class="signal-ring signal-ring-inner"></div>
+          <div class="signal-core"></div>
+          <div class="signal-cross signal-cross-h"></div>
+          <div class="signal-cross signal-cross-v"></div>
+          <span class="signal-coordinate coordinate-one">48.85 N</span>
+          <span class="signal-coordinate coordinate-two">02.35 E</span>
+          <span class="signal-coordinate coordinate-three">NODE_03</span>
+        </div>
+        <div class="console-log">
+          <p><span>02:14:03</span><b class="log-danger">ALERT</b> Unusual authentication pattern</p>
+          <p><span>02:14:08</span><b class="log-warn">WARN</b> Gateway integrity compromised</p>
+          <p><span>02:14:31</span><b class="log-danger">ALERT</b> External access confirmed</p>
+          <p class="log-current"><span>&gt;</span> Waiting for analyst credentials<span class="cursor"></span></p>
+        </div>
+      </div>
+      <div class="console-footer"><span>ENCRYPTED CHANNEL</span><span>SESSION: UNASSIGNED</span></div>
+    </div>
+    <div class="hero-index" aria-hidden="true">01 / 03</div>
+  </section>
+
+  <section class="systems-section" id="systems">
+    <div class="section-heading">
+      <div>
+        <p class="eyebrow"><span class="eyebrow-line"></span> INVESTIGATION QUEUE</p>
+        <h2>Trois systemes.<br><span>Une seule mission.</span></h2>
+      </div>
+      <p class="section-note">Chaque indice vous rapproche de l'origine de l'attaque.<br>Restez precis, analyste.</p>
+    </div>
+
+    @if (isLoadingMissions) {
+      <p class="mission-load-state" role="status">CHARGEMENT DES SYSTEMES...</p>
+    } @else if (missionLoadError) {
+      <p class="mission-load-state mission-load-error" role="alert">{{ missionLoadError }}</p>
+    } @else if (missions.length === 0) {
+      <p class="mission-load-state" role="status">AUCUNE MISSION N'EST DISPONIBLE POUR LE MOMENT.</p>
+    } @else {
+      <div class="system-grid">
+        @for (mission of missions; track mission.id; let index = $index) {
+          <article class="system-card">
+            <div class="card-topline">
+              <span>{{ mission.orderIndex.toString().padStart(2, '0') }} / {{ mission.category }}</span>
+              <span
+                class="card-state"
+                [class.state-compromised]="index === 0"
+                [class.state-encrypted]="index === 1"
+                [class.state-trace]="index > 1"
+              >{{ index === 0 ? 'COMPROMIS' : index === 1 ? 'CHIFFRE' : 'A TRACER' }}</span>
+            </div>
+            <div
+              class="system-icon"
+              [class.icon-web]="index === 0"
+              [class.icon-crypto]="index === 1"
+              [class.icon-forensics]="index > 1"
+              aria-hidden="true"
+            >
+              @if (index === 0) {
+                <span>&lt;/&gt;</span>
+              } @else if (index === 1) {
+                <span>01</span>
+              } @else {
+                <span>+</span>
+              }
+            </div>
+            <h3>{{ mission.title }}</h3>
+            <p>{{ mission.description }}</p>
+            <div class="card-meta">
+              <span>{{ mission.category }}</span>
+              <span>DIFFICULTE <b>{{ mission.difficulty }}</b></span>
+            </div>
+          </article>
+        }
+      </div>
+    }
+  </section>
+
+  <footer class="home-footer">
+    <span>CYBER ESCAPE <b>//</b> OPERATION BLACKOUT</span>
+    <span>SIMULATION PEDAGOGIQUE — ENVIRONNEMENT ISOLE</span>
+    <a routerLink="/game">INITIALISER LA MISSION <span aria-hidden="true">&rarr;</span></a>
+  </footer>
+</main>

@@ -1,0 +1,39 @@
+<main class="result-shell">
+  <header class="result-header">
+    <a class="brand" routerLink="/" aria-label="Retour a l'accueil">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">CYBER<span>ESCAPE</span></span>
+    </a>
+    <span class="result-status"><i></i> SESSION REPORT</span>
+  </header>
+  @if (isLoading) {
+    <p class="result-message" role="status">CHARGEMENT DU RAPPORT...</p>
+  } @else if (errorMessage) {
+    <section class="result-card" role="alert">
+      <p class="eyebrow"><span class="eyebrow-line"></span> OPERATION BLACKOUT // DEBRIEF</p>
+      <h1>RAPPORT <span>INDISPONIBLE</span></h1>
+      <p class="result-copy">{{ errorMessage }}</p>
+      <a class="button button-primary" routerLink="/">RETOUR A L'ACCUEIL <span aria-hidden="true">&rarr;</span></a>
+    </section>
+  } @else if (result) {
+    <section class="result-card" [class.result-failed]="result.status === 'FAILED'">
+      <div class="result-emblem" aria-hidden="true"><span>NX</span><i></i></div>
+      <p class="eyebrow"><span class="eyebrow-line"></span> OPERATION BLACKOUT // DEBRIEF</p>
+      <p class="result-kicker">NEXUS INFRASTRUCTURE</p>
+      <h1>MISSION <span>{{ result.status === 'COMPLETED' ? 'RESTORED' : 'FAILED' }}</span></h1>
+      <p class="result-copy">
+        {{ result.status === 'COMPLETED'
+          ? 'Les trois systèmes critiques sont restaurés. La mission NEXUS est terminée.'
+          : 'La session est terminée. Consultez le bilan et relancez une mission pour réessayer.' }}
+      </p>
+      <div class="result-stats">
+        <div><span>SCORE FINAL</span><strong>{{ result.score }}</strong><small>POINTS</small></div>
+        <div><span>TEMPS ECOULE</span><strong>{{ elapsedTime }}</strong><small>MIN:SEC</small></div>
+        <div><span>TENTATIVES</span><strong>{{ result.totalAttempts }}</strong><small>SOUMISES</small></div>
+      </div>
+      <p class="result-progress">{{ result.completedChallenges }} / {{ result.totalChallenges }} ENIGMES RESOLUES</p>
+      <a class="button button-primary" routerLink="/game">PLAY AGAIN <span aria-hidden="true">&rarr;</span></a>
+    </section>
+  }
+  <footer class="result-footer"><span>REPORT STATUS: {{ result?.status ?? 'UNAVAILABLE' }}</span><span>SIMULATION PEDAGOGIQUE</span></footer>
+</main>

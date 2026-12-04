@@ -1,0 +1,220 @@
+.result-shell {
+  display: flex;
+  width: min(100% - 64px, 1120px);
+  min-height: 100vh;
+  flex-direction: column;
+  margin: 0 auto;
+}
+
+.result-header {
+  display: flex;
+  min-height: 78px;
+  align-items: center;
+  justify-content: space-between;
+  border-bottom: 1px solid var(--line);
+}
+
+.result-status {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--muted);
+  font-family: var(--mono);
+  font-size: 0.59rem;
+  letter-spacing: 0.08em;
+}
+
+.result-status i {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--amber);
+  box-shadow: 0 0 9px rgba(255, 191, 105, 0.65);
+}
+
+.result-card {
+  position: relative;
+  display: flex;
+  width: min(100%, 680px);
+  flex-direction: column;
+  align-items: center;
+  margin: auto;
+  padding: 65px 30px 60px;
+  border: 1px solid var(--line);
+  background: linear-gradient(145deg, rgba(13, 22, 32, 0.94), rgba(8, 14, 21, 0.92));
+  text-align: center;
+}
+
+.result-card::before,
+.result-card::after {
+  position: absolute;
+  width: 42px;
+  height: 42px;
+  border-color: var(--cyan);
+  content: "";
+}
+
+.result-card::before {
+  top: -1px;
+  left: -1px;
+  border-top: 1px solid;
+  border-left: 1px solid;
+}
+
+.result-card::after {
+  right: -1px;
+  bottom: -1px;
+  border-right: 1px solid;
+  border-bottom: 1px solid;
+}
+
+.result-emblem {
+  position: relative;
+  display: grid;
+  width: 68px;
+  height: 68px;
+  margin-bottom: 22px;
+  place-items: center;
+  border: 1px solid rgba(65, 241, 215, 0.56);
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 1.3rem;
+  font-weight: 700;
+  transform: rotate(45deg);
+  box-shadow: 0 0 27px rgba(65, 241, 215, 0.1);
+}
+
+.result-emblem span {
+  transform: rotate(-45deg);
+}
+
+.result-failed .result-emblem {
+  border-color: rgba(255, 97, 118, 0.56);
+  color: var(--red);
+  box-shadow: 0 0 27px rgba(255, 97, 118, 0.1);
+}
+
+.result-failed h1 span,
+.result-failed .result-stats strong {
+  color: var(--red);
+}
+
+.result-emblem i {
+  position: absolute;
+  inset: 7px;
+  border: 1px solid rgba(65, 241, 215, 0.18);
+}
+
+.result-card .eyebrow {
+  margin: 0;
+}
+
+.result-kicker {
+  margin: 23px 0 8px;
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 0.57rem;
+  letter-spacing: 0.15em;
+}
+
+.result-card h1 {
+  margin: 0;
+  font-size: clamp(2.2rem, 8vw, 3.8rem);
+  letter-spacing: -0.07em;
+}
+
+.result-card h1 span {
+  color: var(--cyan);
+}
+
+.result-copy {
+  max-width: 430px;
+  margin: 12px 0 28px;
+  color: var(--muted);
+  font-size: 0.83rem;
+  line-height: 1.7;
+}
+
+.result-stats {
+  display: grid;
+  width: 100%;
+  grid-template-columns: repeat(3, 1fr);
+  margin-bottom: 27px;
+  border: 1px solid var(--line);
+  background: rgba(7, 13, 19, 0.7);
+}
+
+.result-stats > div {
+  display: grid;
+  gap: 6px;
+  padding: 17px 8px;
+}
+
+.result-stats > div + div {
+  border-left: 1px solid var(--line);
+}
+
+.result-stats span,
+.result-stats small {
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 0.46rem;
+  letter-spacing: 0.05em;
+}
+
+.result-stats strong {
+  color: var(--green);
+  font-family: var(--mono);
+  font-size: 1.3rem;
+}
+
+.result-card .button {
+  min-width: 190px;
+}
+
+.result-progress {
+  margin: -11px 0 24px;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 0.55rem;
+  letter-spacing: 0.08em;
+}
+
+.result-message {
+  margin: auto;
+  color: var(--cyan);
+  font-family: var(--mono);
+  font-size: 0.65rem;
+}
+
+.result-footer {
+  display: flex;
+  min-height: 58px;
+  align-items: center;
+  justify-content: space-between;
+  border-top: 1px solid var(--line);
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: 0.51rem;
+  letter-spacing: 0.06em;
+}
+
+@media (max-width: 600px) {
+  .result-shell {
+    width: min(100% - 36px, 520px);
+  }
+
+  .result-card {
+    padding: 45px 17px;
+  }
+
+  .result-stats span,
+  .result-stats small {
+    font-size: 0.39rem;
+  }
+
+  .result-footer {
+    gap: 10px;
+    font-size: 0.42rem;
+  }
+}

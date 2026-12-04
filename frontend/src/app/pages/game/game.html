@@ -1,0 +1,111 @@
+<main class="game-shell">
+  <header class="game-header">
+    <a class="brand" routerLink="/" aria-label="Retour a l'accueil">
+      <span class="brand-mark" aria-hidden="true"><i></i><i></i><i></i><i></i></span>
+      <span class="brand-name">CYBER<span>ESCAPE</span></span>
+    </a>
+    <div class="game-breadcrumb"><span>OPERATIONS</span><b>/</b><span>BLACKOUT</span><b>/</b><strong>MISSION CONTROL</strong></div>
+    <div class="connection-state"><span class="pulse-dot"></span> API CONNECTEE</div>
+  </header>
+
+  @if (isLoading) {
+    <p class="game-state-message" role="status">CONNEXION AU SERVEUR NEXUS...</p>
+  } @else if (errorMessage && !state) {
+    <section class="game-error" role="alert">
+      <h1>SESSION INDISPONIBLE</h1>
+      <p>{{ errorMessage }}</p>
+      <button type="button" class="verify-button" (click)="retryLoad()">REESSAYER</button>
+    </section>
+  }
+
+  @if (state) {
+  <section class="game-intro">
+    <div>
+      <p class="eyebrow"><span class="eyebrow-line"></span> INCIDENT RESPONSE // NEXUS</p>
+      <h1>MISSION <span>CONTROL</span></h1>
+      <p class="game-subtitle">Analysez les preuves. Chaque reponse est verifiee par le serveur de jeu.</p>
+    </div>
+    <div class="score-strip">
+      <div><span>SCORE</span><strong>{{ state.score.toString().padStart(3, '0') }}</strong><small>PTS</small></div>
+      <div><span>TENTATIVES</span><strong>{{ state.attemptsUsed.toString().padStart(2, '0') }}<small>/ {{ state.maxAttempts.toString().padStart(2, '0') }}</small></strong></div>
+    </div>
+  </section>
+
+  <div
+    class="progress-track"
+    role="progressbar"
+    aria-label="Progression de la mission"
+    aria-valuemin="0"
+    aria-valuemax="100"
+    [attr.aria-valuenow]="progressPercent"
+  >
+    <div class="progress-fill" [style.width.%]="progressPercent"></div>
+  </div>
+  <div class="progress-caption">
+    <span>PROGRESSION DE L'OPERATION</span>
+    <span>{{ state.currentMission.orderIndex.toString().padStart(2, '0') }} <b>/</b> {{ isLoadingSequence ? '--' : missions.length.toString().padStart(2, '0') }}</span>
+  </div>
+
+  <section class="game-layout">
+    <aside class="mission-sidebar">
+      <app-mission
+        [number]="state.currentMission.orderIndex"
+        [category]="state.currentMission.category"
+        [title]="state.currentMission.title"
+        [description]="state.currentMission.description"
+        [difficulty]="state.currentMission.difficulty"
+      ></app-mission>
+      <div class="mission-list">
+        <p class="panel-label">SEQUENCE DE RESTAURATION</p>
+        @for (challenge of challengeSequence; track challenge.id) {
+          <div
+            class="sequence-item"
+            [class.sequence-active]="isActiveChallenge(challenge)"
+            [class.sequence-completed]="isCompletedChallenge(challenge)"
+            [class.sequence-locked]="!isActiveChallenge(challenge) && !isCompletedChallenge(challenge)"
+          >
+            <span>{{ challenge.mission.orderIndex.toString().padStart(2, '0') }}</span>
+            <div><b>{{ challenge.mission.category }}</b><small>{{ challengeSequenceStatus(challenge) }}</small></div>
+            <i></i>
+          </div>
+        }
+        @if (sequenceError) {
+          <p class="sequence-error" role="alert">{{ sequenceError }}</p>
+        }
+      </div>
+      <div class="sidebar-note"><span class="note-mark">i</span><p>Les simulations sont isolees. Aucune action n'est executee sur un systeme reel.</p></div>
+    </aside>
+
+    <div class="challenge-column">
+      <app-challenge
+        [title]="state.currentChallenge.title"
+        [description]="state.currentChallenge.description"
+        [question]="state.currentChallenge.question"
+        [fileName]="evidenceFileName"
+        [evidenceFormat]="evidenceFormat"
+        [disabled]="isBusy || state.status !== 'IN_PROGRESS'"
+        (answerSubmitted)="submitAnswer($event)"
+      ></app-challenge>
+      @if (feedbackMessage) {
+        <p class="game-feedback" [class.feedback-error]="feedbackType === 'error'" role="status">{{ feedbackMessage }}</p>
+      }
+      @if (errorMessage) {
+        <p class="game-feedback feedback-error" role="alert">{{ errorMessage }}</p>
+      }
+      <app-hint
+        [disabled]="isBusy || state.status !== 'IN_PROGRESS'"
+        [hintVisible]="hintVisible"
+        [hintText]="hintText"
+        [hintFeedback]="hintFeedback"
+        (hintRequested)="requestHint()"
+      ></app-hint>
+    </div>
+  </section>
+
+  <footer class="game-footer">
+    <a routerLink="/">QUIT MISSION</a>
+    <span>NEXUS RESPONSE TERMINAL <b>v1.0</b></span>
+    <span>ENCRYPTED SESSION <i></i></span>
+  </footer>
+  }
+</main>

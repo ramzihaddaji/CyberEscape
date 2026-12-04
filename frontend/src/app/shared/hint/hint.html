@@ -1,0 +1,16 @@
+<section class="hint-card">
+  <div class="hint-copy">
+    <span class="hint-icon" aria-hidden="true">?</span>
+    <div><p class="panel-label">ASSISTANCE ANALYSTE</p><h3>Bloque sur un indice ?</h3></div>
+  </div>
+  <button type="button" class="hint-button" [disabled]="disabled" (click)="hintRequested.emit()">
+    SHOW HINT <span aria-hidden="true">&rarr;</span>
+  </button>
+  @if (hintVisible) {
+    <p class="hint-text">{{ hintText }}</p>
+    <p class="hint-feedback" role="status">{{ hintFeedback }}</p>
+  } @else if (disabled) {
+    <p class="hint-locked">L'indice sera disponible une fois la session de jeu initialisee.</p>
+  }
+  <p class="hint-cost">PREMIER INDICE : -25% DES POINTS DE L'ENIGME</p>
+</section>

@@ -1,0 +1,29 @@
+<article class="challenge-card">
+  <div class="challenge-header">
+    <div><p class="panel-label">EVIDENCE FILE // 01-A</p><h2>{{ title }}</h2></div>
+    <span class="evidence-status"><i></i> OPEN</span>
+  </div>
+  <p class="challenge-description">{{ description }}</p>
+  <div class="evidence-terminal">
+    <div class="terminal-bar"><span>{{ fileName }}</span><span>{{ evidenceFormat }}</span></div>
+    <pre><code>{{ question }}</code></pre>
+    <div class="terminal-foot"><span>STATIC EVIDENCE</span><span>NO CODE EXECUTION</span></div>
+  </div>
+
+  <form class="answer-form" [formGroup]="answerForm" (ngSubmit)="submitAnswer()">
+    <label for="answer">VOTRE ANALYSE <span>REPONSE EN TEXTE</span></label>
+    <div class="answer-input-row">
+      <span class="input-prompt" aria-hidden="true">&gt;</span>
+      <input id="answer" formControlName="answer" maxlength="500" autocomplete="off" placeholder="Saisir la correction..." />
+      <button class="verify-button" type="submit" [disabled]="disabled || answerForm.invalid">
+        VERIFY ANSWER <span aria-hidden="true">&rarr;</span>
+      </button>
+    </div>
+    @if (answerForm.controls.answer.touched && answerForm.controls.answer.hasError('required')) {
+      <p class="form-feedback">Une reponse est necessaire pour continuer.</p>
+    }
+    @if (answerForm.controls.answer.hasError('maxlength')) {
+      <p class="form-feedback">La reponse depasse la longueur autorisee.</p>
+    }
+  </form>
+</article>
